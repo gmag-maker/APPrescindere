@@ -1,0 +1,6 @@
+{
+  "name": "App-rescindere",
+  "description": "L'app per le donne che hanno sempre ragione. SEMPRE.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
