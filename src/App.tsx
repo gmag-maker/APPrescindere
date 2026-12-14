@@ -646,8 +646,9 @@ export default function App() {
     soundManager.playClick();
     setLoadingAI(true);
 
+    let data;
     try {
-      const res = await fetch('/api/judge', {
+      const res = await fetch('api/judge', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -657,17 +658,26 @@ export default function App() {
           partyMode
         })
       });
-      const data = await res.json();
-      setCustomResult(data);
-      setLoadingAI(false);
-      setGameState('verdict');
-      soundManager.playVictory();
-      setScoreHer(prev => prev + 1);
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      data = await res.json();
     } catch (err) {
-      console.error(err);
-      setLoadingAI(false);
-      alert("Errore di connessione al Tribunale Celeste.");
+      // Nessun server (es. GitHub Pages): verdetto locale
+      console.warn('Tribunale offline, verdetto locale', err);
+      const her = herName || 'La Regina';
+      const him = himName || "L'Imputato";
+      data = {
+        cat: 'Tribunale Libero',
+        q: customDispute,
+        verdict: `L'analisi approfondita dei dati storici dimostra che ${him} ha completamente travisato la realtà dei fatti. ${her} aveva logicamente e incontrovertibilmente ragione fin dall'inizio.`,
+        pen_soft: `Fai un inchino e di' a ${her} che ha sempre ragione.`,
+        pen_party: 'Bevi un bicchiere intero e cedi il controllo della TV per 24 ore.'
+      };
     }
+    setCustomResult(data);
+    setLoadingAI(false);
+    setGameState('verdict');
+    soundManager.playVictory();
+    setScoreHer(prev => prev + 1);
   };
 
   const currentCard = deck[currentCardIndex] || cardsDatabase[0];

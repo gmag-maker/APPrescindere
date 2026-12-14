@@ -6,6 +6,8 @@ import {defineConfig} from 'vite';
 
 export default defineConfig(() => {
   return {
+    // Percorsi relativi: la build funziona anche su GitHub Pages (/APPrescindere/)
+    base: './',
     plugins: [
       react(),
       tailwindcss(),
